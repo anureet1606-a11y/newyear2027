@@ -16,6 +16,7 @@
     main{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.4rem 4rem;position:relative}
     .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(4.4rem,14vw,10.5rem);line-height:.92;letter-spacing:-.065em;margin:1.3rem 0 .8rem;background:linear-gradient(115deg,#fff7e9 12%,#f7d58a 48%,#f2a8c1 88%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 55px #f7d58a18}
     .hero h1 span{display:block;font-style:italic;font-size:.48em;letter-spacing:-.035em;margin-top:.35em}.intro{max-width:37rem;line-height:1.85;color:var(--muted);font-size:1.02rem;margin:1.4rem auto 2rem}
+    .countdown{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0 2rem}.timebox{min-width:76px;padding:.8rem .7rem;border:1px solid #ffffff24;border-radius:1rem;background:#ffffff0b;backdrop-filter:blur(8px)}.timebox strong{display:block;font:600 clamp(1.45rem,4vw,2rem) 'Playfair Display';color:var(--gold);font-variant-numeric:tabular-nums}.timebox span{display:block;margin-top:.25rem;color:#bdbbd1;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
     .actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}.btn{border:1px solid #ffffff35;border-radius:999px;padding:.9rem 1.35rem;background:#ffffff0d;color:var(--cream);font:600 .9rem 'DM Sans';text-decoration:none;cursor:pointer;transition:.25s}.btn.primary{background:var(--gold);color:#17152a;border-color:var(--gold)}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #0005}
     .scroll{position:absolute;bottom:2rem;color:#aaa9c4;letter-spacing:.2em;text-transform:uppercase;font-size:.64rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}.scroll b{font-size:1.1rem;color:var(--gold);animation:bob 1.5s infinite}@keyframes bob{50%{transform:translateY(6px)}}
     section{padding:6.5rem 1.4rem;max-width:1050px;margin:auto}.section-kicker{text-align:center;color:var(--pink);text-transform:uppercase;letter-spacing:.25em;font-size:.7rem;font-weight:700}.section-title{text-align:center;font:500 clamp(2.2rem,6vw,4rem) 'Playfair Display';margin:.8rem 0 1rem}.section-copy{text-align:center;max-width:42rem;margin:0 auto;color:var(--muted);line-height:1.8}
@@ -36,6 +37,12 @@
     <div class="eyebrow">A little note for my favourite people</div>
     <h1>Hello,<span>2027</span></h1>
     <p class="intro">One more year of stories, unexpected adventures, ridiculous laughter and memories we'll keep long after the fireworks fade. I'm so glad our paths crossed.</p>
+    <div class="countdown" id="countdown" aria-label="Countdown to 2027">
+      <div class="timebox"><strong id="days">00</strong><span>Days</span></div>
+      <div class="timebox"><strong id="hours">00</strong><span>Hours</span></div>
+      <div class="timebox"><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div class="timebox"><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
     <div class="actions"><a class="btn primary" href="#letter">Open your little letter ✨</a><button class="btn" id="celebrate">Make a little magic 🎆</button></div>
     <div class="scroll">there's more below <b>↓</b></div>
   </header>
@@ -68,6 +75,13 @@
   function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>.85||s.a<.15)s.s*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(255,244,216,'+s.a+')';ctx.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
   function burst(x=innerWidth/2,y=innerHeight/2){const colors=['#f7d58a','#f4a9bf','#b7b4ff','#ffffff'];for(let i=0;i<55;i++){const p=document.createElement('i');p.className='firework';p.style.left=x+'px';p.style.top=y+'px';p.style.color=colors[i%colors.length];const a=Math.PI*2*i/55,dist=45+Math.random()*115;p.style.setProperty('--x',Math.cos(a)*dist+'px');p.style.setProperty('--y',Math.sin(a)*dist+'px');document.body.append(p);setTimeout(()=>p.remove(),1100)}}
   function confetti(){const colors=['#f7d58a','#f4a9bf','#b7b4ff','#fff7e9'];for(let i=0;i<95;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.setProperty('--drift',(Math.random()*220-110)+'px');p.style.animationDuration=(3+Math.random()*3)+'s';document.body.append(p);setTimeout(()=>p.remove(),6500)}}
+  function updateCountdown(){
+    const target=new Date(2027,0,1,0,0,0,0),now=new Date(),left=target-now,box=document.getElementById('countdown');
+    if(left<=0){box.innerHTML='<div class="timebox" style="padding:1rem 1.4rem"><strong>2027 is here! ✨</strong><span>Happy New Year</span></div>';return}
+    const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+    document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+  }
+  updateCountdown();setInterval(updateCountdown,1000);
   document.getElementById('celebrate').addEventListener('click',()=>{burst();confetti()});
   document.getElementById('wishButton').addEventListener('click',()=>{const v=document.getElementById('wish').value.trim(),out=document.getElementById('wishOutput');if(!v){out.textContent='A wish needs a few words, stargazer 💫';return}out.textContent='Wish received: “'+v+'” — may it find its way to you. ✨';burst(innerWidth/2,innerHeight*.72)});
   setTimeout(()=>burst(innerWidth/2,innerHeight*.25),900);
