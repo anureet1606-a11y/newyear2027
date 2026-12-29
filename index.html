@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b22">
+  <meta name="description" content="A little midnight celebration for the people who made this year unforgettable. Welcome, 2027!">
+  <title>Hello, 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--night:#080b22;--cream:#fff7e9;--gold:#f7d58a;--pink:#f4a9bf;--muted:#c9c9db}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    #stars{position:fixed;inset:0;z-index:0;pointer-events:none}.glow{position:fixed;width:42rem;height:42rem;border-radius:50%;filter:blur(110px);opacity:.14;pointer-events:none;z-index:0}.g1{background:#6255d9;top:-24rem;left:-12rem}.g2{background:#e58cad;bottom:-30rem;right:-12rem}
+    main{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.4rem 4rem;position:relative}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(4.4rem,14vw,10.5rem);line-height:.92;letter-spacing:-.065em;margin:1.3rem 0 .8rem;background:linear-gradient(115deg,#fff7e9 12%,#f7d58a 48%,#f2a8c1 88%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 55px #f7d58a18}
+    .hero h1 span{display:block;font-style:italic;font-size:.48em;letter-spacing:-.035em;margin-top:.35em}.intro{max-width:37rem;line-height:1.85;color:var(--muted);font-size:1.02rem;margin:1.4rem auto 2rem}
+    .actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}.btn{border:1px solid #ffffff35;border-radius:999px;padding:.9rem 1.35rem;background:#ffffff0d;color:var(--cream);font:600 .9rem 'DM Sans';text-decoration:none;cursor:pointer;transition:.25s}.btn.primary{background:var(--gold);color:#17152a;border-color:var(--gold)}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #0005}
+    .scroll{position:absolute;bottom:2rem;color:#aaa9c4;letter-spacing:.2em;text-transform:uppercase;font-size:.64rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}.scroll b{font-size:1.1rem;color:var(--gold);animation:bob 1.5s infinite}@keyframes bob{50%{transform:translateY(6px)}}
+    section{padding:6.5rem 1.4rem;max-width:1050px;margin:auto}.section-kicker{text-align:center;color:var(--pink);text-transform:uppercase;letter-spacing:.25em;font-size:.7rem;font-weight:700}.section-title{text-align:center;font:500 clamp(2.2rem,6vw,4rem) 'Playfair Display';margin:.8rem 0 1rem}.section-copy{text-align:center;max-width:42rem;margin:0 auto;color:var(--muted);line-height:1.8}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}.card{padding:1.6rem;border:1px solid #ffffff1b;background:linear-gradient(145deg,#ffffff10,#ffffff04);border-radius:1.25rem;min-height:190px;backdrop-filter:blur(10px)}.card .emoji{font-size:1.7rem}.card h3{font:600 1.3rem 'Playfair Display';margin:.9rem 0 .5rem}.card p{color:var(--muted);line-height:1.75;font-size:.9rem;margin:0}
+    .note{max-width:720px;margin:2.5rem auto 0;padding:clamp(1.5rem,5vw,3rem);border:1px solid #f7d58a55;border-radius:1.5rem;background:linear-gradient(130deg,#f7d58a12,#f4a9bf0b);text-align:center}.note .quote{font:italic clamp(1.35rem,3.3vw,2rem) 'Playfair Display';line-height:1.55}.note small{display:block;margin-top:1.3rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+    .wishbox{max-width:620px;margin:2.5rem auto 0;text-align:center}.wishbox input{width:100%;background:#ffffff0b;border:1px solid #ffffff35;border-radius:999px;padding:1rem 1.2rem;color:white;font:inherit;text-align:center;outline:none}.wishbox input:focus{border-color:var(--gold)}.wishbox .btn{margin-top:1rem}.wish-output{color:var(--gold);min-height:2rem;margin-top:1.2rem;line-height:1.7}
+    footer{text-align:center;padding:2.5rem 1rem 3rem;color:#aaa9c4;font-size:.8rem}footer span{color:var(--pink)}
+    .firework{position:fixed;z-index:5;pointer-events:none;width:5px;height:5px;border-radius:50%;box-shadow:0 0 12px currentColor;animation:burst 1s ease-out forwards}@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}}
+    .confetti{position:fixed;z-index:8;top:-20px;width:8px;height:12px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.9}}
+    @media(max-width:700px){.cards{grid-template-columns:1fr}.card{min-height:0}.hero{padding-top:5rem}.intro{font-size:.95rem}section{padding:5rem 1.2rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<main>
+  <header class="hero">
+    <div class="eyebrow">A little note for my favourite people</div>
+    <h1>Hello,<span>2027</span></h1>
+    <p class="intro">One more year of stories, unexpected adventures, ridiculous laughter and memories we'll keep long after the fireworks fade. I'm so glad our paths crossed.</p>
+    <div class="actions"><a class="btn primary" href="#letter">Open your little letter ✨</a><button class="btn" id="celebrate">Make a little magic 🎆</button></div>
+    <div class="scroll">there's more below <b>↓</b></div>
+  </header>
+  <section>
+    <div class="section-kicker">To the people who made it special</div>
+    <h2 class="section-title">A toast to us 🥂</h2>
+    <p class="section-copy">May 2027 be softer where life was hard, brighter where things felt uncertain, and full of the kind of moments that make us pause and think: this is it, this is living.</p>
+    <div class="cards">
+      <article class="card"><div class="emoji">🌙</div><h3>More little adventures</h3><p>Spontaneous plans, long conversations, new places and stories that begin with “remember when…”.</p></article>
+      <article class="card"><div class="emoji">🪄</div><h3>More becoming</h3><p>Braver dreams, kinder self-talk, exciting firsts and the courage to become who we're meant to be.</p></article>
+      <article class="card"><div class="emoji">💌</div><h3>More of each other</h3><p>More check-ins, more laughter until our stomachs hurt, and more reasons to show up for one another.</p></article>
+    </div>
+  </section>
+  <section id="letter">
+    <div class="section-kicker">A tiny letter</div>
+    <h2 class="section-title">Before the clock strikes twelve</h2>
+    <div class="note"><div class="quote">“Thank you for being a chapter in my story. I hope the next one is kind to you, surprises you beautifully, and gives you a hundred reasons to smile.”</div><small>With love, always ♡</small></div>
+  </section>
+  <section>
+    <div class="section-kicker">Make a wish</div>
+    <h2 class="section-title">What are we calling in?</h2>
+    <p class="section-copy">Leave a wish for the year ahead. Say it out loud, write it down, and give the universe a little nudge. ✨</p>
+    <div class="wishbox"><input id="wish" maxlength="120" placeholder="In 2027, I hope to…" aria-label="Your wish for 2027"><button class="btn primary" id="wishButton">Send my wish into the stars ✨</button><div class="wish-output" id="wishOutput" aria-live="polite"></div></div>
+  </section>
+  <footer>Made with <span>♥</span> and a little stardust · Here's to 2027</footer>
+</main>
+<script>
+  const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+  function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.65+.15,s:Math.random()*.012+.003}))}
+  function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>.85||s.a<.15)s.s*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(255,244,216,'+s.a+')';ctx.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
+  function burst(x=innerWidth/2,y=innerHeight/2){const colors=['#f7d58a','#f4a9bf','#b7b4ff','#ffffff'];for(let i=0;i<55;i++){const p=document.createElement('i');p.className='firework';p.style.left=x+'px';p.style.top=y+'px';p.style.color=colors[i%colors.length];const a=Math.PI*2*i/55,dist=45+Math.random()*115;p.style.setProperty('--x',Math.cos(a)*dist+'px');p.style.setProperty('--y',Math.sin(a)*dist+'px');document.body.append(p);setTimeout(()=>p.remove(),1100)}}
+  function confetti(){const colors=['#f7d58a','#f4a9bf','#b7b4ff','#fff7e9'];for(let i=0;i<95;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.setProperty('--drift',(Math.random()*220-110)+'px');p.style.animationDuration=(3+Math.random()*3)+'s';document.body.append(p);setTimeout(()=>p.remove(),6500)}}
+  document.getElementById('celebrate').addEventListener('click',()=>{burst();confetti()});
+  document.getElementById('wishButton').addEventListener('click',()=>{const v=document.getElementById('wish').value.trim(),out=document.getElementById('wishOutput');if(!v){out.textContent='A wish needs a few words, stargazer 💫';return}out.textContent='Wish received: “'+v+'” — may it find its way to you. ✨';burst(innerWidth/2,innerHeight*.72)});
+  setTimeout(()=>burst(innerWidth/2,innerHeight*.25),900);
+</script>
+</body></html>
