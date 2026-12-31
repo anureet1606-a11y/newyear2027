@@ -11,21 +11,37 @@
 #midnightLock p{font:500 16px/1.7 system-ui,sans-serif;color:#f5e8ed;margin:0}
 #midnightLock #midnightCountdown{display:block;margin-top:18px;color:#f5c6d7;font:600 13px system-ui,sans-serif;letter-spacing:.08em}
 </style>
+<style>
+#midnightLock .owner-entry{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#midnightLock input{min-width:0;width:190px;padding:12px 15px;border-radius:999px;border:1px solid #e9c58a88;background:#ffffff12;color:#fff8ed;font:15px system-ui;outline:none}
+#midnightLock input::placeholder{color:#c9b9c8}
+#midnightLock button{padding:12px 18px;border:0;border-radius:999px;background:#ffd49a;color:#21172d;font:700 14px system-ui;cursor:pointer}
+#midnightLock #ownerFeedback{display:block;min-height:22px;margin-top:10px;color:#ffd49a;font:13px system-ui}
+</style>
 <div id="midnightLock" role="dialog" aria-modal="true" aria-labelledby="midnightTitle">
- <div class="lock-card"><div class="lock-icon">🔒✨</div><h2 id="midnightTitle">A little patience, menace.</h2><p>Wait a little, bitch. 😭💗<br>Your letter unlocks at midnight. No peeking before the magic hour!</p><span id="midnightCountdown">The stars are getting in position…</span></div>
+ <div class="lock-card"><div class="lock-icon">🔒✨</div><h2 id="midnightTitle">A little patience, menace.</h2><p>Wait a little, bitch. 😭💗<br>Your letter unlocks at midnight. No peeking before the magic hour!</p><span id="midnightCountdown">The stars are getting in position…</span>
+ <div class="owner-entry"><input id="ownerPassword" type="password" placeholder="Owner password" aria-label="Owner password"><button id="ownerUnlock" type="button">Let me in 🐾</button></div><span id="ownerFeedback" aria-live="polite"></span></div>
 </div>
 <script>
 (function(){
  const unlockAt=Date.parse('2027-01-01T00:00:00+05:30');
  const lock=document.getElementById('midnightLock');
  const countdown=document.getElementById('midnightCountdown');
+ const input=document.getElementById('ownerPassword');
+ function removeLock(){lock.remove();clearInterval(timer)}
  function tick(){
   const left=unlockAt-Date.now();
-  if(left<=0){lock.remove();return;}
+  if(left<=0){removeLock();return;}
   const total=Math.floor(left/1000),h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;
   countdown.textContent='Unlocking in '+(h?h+'h ':'')+m+'m '+s+'s ✨';
  }
- tick();const timer=setInterval(()=>{tick();if(!document.getElementById('midnightLock'))clearInterval(timer)},1000);
+ function tryOwner(){
+  if(input.value.trim().toLowerCase()==='meow'){removeLock();}
+  else{document.getElementById('ownerFeedback').textContent='Nope. Nice try, little menace. 😼';input.select();}
+ }
+ document.getElementById('ownerUnlock').addEventListener('click',tryOwner);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')tryOwner()});
+ tick();const timer=setInterval(tick,1000);
 })();
 </script><main class="wrap"><a class="back" href="../index.html">← Back to the New Year celebration</a><div class="eyebrow">A little reminder from the stars</div><div class="icon">✨</div><h1 class="title">Never dim your light.</h1><div class="sub">For Diya · 2027</div><article class="card"><p class="message">“I hope you keep finding reasons to laugh loudly, dream wildly, and let the brightest parts of you take up space.”</p><p class="wish">May this year bring you golden opportunities, people who celebrate you, and moments that make your whole face light up.</p><div class="tag">golden moments · loud laughter · big sparkle</div></article><button class="button" id="magic">Make a little wish ✨</button><button class="button ghost" id="surprise">A tiny surprise ✨</button><div class="output" id="output" aria-live="polite"></div><div class="foot">Made with love, just for you · Hello, 2027 ♡</div></main>
 <script>
