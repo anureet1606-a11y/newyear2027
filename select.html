@@ -13,7 +13,31 @@
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:.75rem}.friend{min-height:130px}.wrap h1{font-size:2.8rem}}
 </style>
 </head>
-<body><main class="wrap">
+<body><style>
+#midnightLock{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 15%,#60405d 0%,transparent 45%),radial-gradient(ellipse at 80% 85%,#34305e 0%,transparent 48%),#130f24;color:#fff8ed;text-align:center}
+#midnightLock .lock-card{width:min(520px,100%);padding:clamp(28px,7vw,54px) 24px;border:1px solid #e9c58a88;border-radius:26px;background:#ffffff0b;box-shadow:0 25px 90px #0007}
+#midnightLock .lock-icon{font-size:42px;margin-bottom:14px}
+#midnightLock h2{font:500 clamp(34px,8vw,52px)/1.1 Georgia,serif;margin:0 0 16px;color:#ffd49a}
+#midnightLock p{font:500 16px/1.7 system-ui,sans-serif;color:#f5e8ed;margin:0}
+#midnightLock #midnightCountdown{display:block;margin-top:18px;color:#f5c6d7;font:600 13px system-ui,sans-serif;letter-spacing:.08em}
+</style>
+<div id="midnightLock" role="dialog" aria-modal="true" aria-labelledby="midnightTitle">
+ <div class="lock-card"><div class="lock-icon">🔒✨</div><h2 id="midnightTitle">A little patience, menace.</h2><p>Wait a little, bitch. 😭💗<br>Your letter unlocks at midnight. No peeking before the magic hour!</p><span id="midnightCountdown">The stars are getting in position…</span></div>
+</div>
+<script>
+(function(){
+ const unlockAt=Date.parse('2027-01-01T00:00:00+05:30');
+ const lock=document.getElementById('midnightLock');
+ const countdown=document.getElementById('midnightCountdown');
+ function tick(){
+  const left=unlockAt-Date.now();
+  if(left<=0){lock.remove();return;}
+  const total=Math.floor(left/1000),h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;
+  countdown.textContent='Unlocking in '+(h?h+'h ':'')+m+'m '+s+'s ✨';
+ }
+ tick();const timer=setInterval(()=>{tick();if(!document.getElementById('midnightLock'))clearInterval(timer)},1000);
+})();
+</script><main class="wrap">
 <div class="eyebrow">A little surprise is waiting</div>
 <h1>First, find <em>your name</em> 💌</h1>
 <p class="sub">Every person deserves a little letter of their own. Pick your name and let me take you to your tiny corner of this new year.</p>
