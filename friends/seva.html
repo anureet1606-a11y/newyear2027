@@ -76,6 +76,46 @@ body:after{content:'✦　✧　♡　✧　✦';position:fixed;right:2%;bottom:
  .letter-stage .photo:nth-child(n+9){display:none}
 }
 @media(prefers-reduced-motion:reduce){.letter-stage .photo{animation:none!important}}
+
+/* Mobile-first finishing touches: readable letter, roomy photos, thumb-friendly controls */
+@media(max-width:760px){
+  html{ -webkit-text-size-adjust:100%; }
+  body{padding:1rem .7rem 2rem;overflow-x:hidden}
+  .wrap{width:100%;max-width:100%;padding:0 .1rem}
+  .back{display:inline-flex;align-items:center;min-height:42px;font-size:.88rem}
+  .icon{width:68px;height:68px;margin:1rem auto}
+  .title{font-size:clamp(2.3rem,11vw,3.5rem);line-height:1.08}
+  .sub{font-size:.9rem;line-height:1.5}
+  .gallery-title{margin-top:2.4rem;font-size:clamp(1.7rem,8vw,2.25rem)}
+  .gallery-note{font-size:.9rem;line-height:1.65;margin:0 auto 1rem;padding:0 .35rem}
+  .letter-stage{width:100%;max-width:100%;padding:0;margin:1.4rem auto}
+  .letter-stage .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0 auto 1.25rem;padding:.35rem}
+  .letter-stage .photo{display:block!important;width:100%;padding:6px 6px 9px;border-radius:4px}
+  .letter-stage .photo img{width:100%;height:clamp(90px,27vw,135px);object-fit:cover}
+  .letter-stage .photo span{display:block;font-size:clamp(8px,2.4vw,10px);line-height:1.3;white-space:nowrap}
+  .letter-stage .photo:before{width:35px;height:11px;top:-6px}
+  .letter-stage .letter-card{width:100%;max-width:100%;margin:1.3rem auto 1rem;padding:2rem clamp(1rem,5vw,1.45rem) 1.6rem;border-radius:7px 16px 7px 16px;line-height:1.8}
+  .letter-card:before{font-size:.55rem;letter-spacing:.12em;padding:.4rem .8rem;max-width:90%;overflow:hidden}
+  .letter-card h2{font-size:clamp(1.65rem,7vw,2rem);line-height:1.25;margin-bottom:1.2rem}
+  .letter-card p{font-size:1rem;line-height:1.85;margin-bottom:1.15rem;overflow-wrap:anywhere}
+  .letter-card p:nth-of-type(3n){padding-left:.7rem}
+  .letter-card .sign{font-size:1rem;line-height:1.7;padding-top:.6rem}
+  .button{min-height:46px;padding:.8rem 1rem;font-size:.95rem}
+  .output{font-size:.95rem;line-height:1.6;padding:0 .3rem}
+  .foot{font-size:.7rem;line-height:1.6;margin:1.8rem 0 .5rem}
+  .lightbox{padding:12px}
+  .lightbox img{max-width:94vw;max-height:78vh;border-width:6px}
+  .close{right:12px;top:12px;width:44px;height:44px}
+}
+@media(max-width:380px){
+  body{padding-left:.55rem;padding-right:.55rem}
+  .letter-stage .gallery{gap:.5rem}
+  .letter-stage .photo{padding:5px 5px 7px}
+  .letter-stage .photo img{height:26vw}
+  .letter-stage .letter-card{padding-left:.95rem;padding-right:.95rem}
+  .letter-card p{font-size:.96rem}
+}
+
 </style><!-- refreshed New Year site build: friends/seva.html -->
 </head><body><main class="wrap"><a class="back" id="backLink" href="../index.html">← Back to the New Year celebration</a><div class="eyebrow" id="eyebrow">A little garden of good things</div><div class="icon">🌷</div><h1 class="title" id="pageTitle">Keep blooming.</h1><div class="sub">For Seva · 2027</div><h2 class="gallery-title" id="galleryTitle">Little moments, forever ✨</h2><p class="gallery-note" id="galleryNote">16 tiny pieces of happiness — tap any photo to see it bigger.</p><div class="letter-stage"><section class="gallery"><button class="photo" style="--r:-5deg;--d:0s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.39.58%20(1).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.39.58%20(1).jpeg" alt="Seva memory 1" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:4deg;--d:0.35s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.39.58.jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.39.58.jpeg" alt="Seva memory 2" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-3deg;--d:0.7s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.39.59%20(1).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.39.59%20(1).jpeg" alt="Seva memory 3" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:6deg;--d:1.0499999999999998s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.39.59%20(2).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.39.59%20(2).jpeg" alt="Seva memory 4" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-6deg;--d:1.4s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.39.59%20(3).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.39.59%20(3).jpeg" alt="Seva memory 5" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:3deg;--d:0s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.39.59.jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.39.59.jpeg" alt="Seva memory 6" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:5deg;--d:0.35s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.00%20(1).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.00%20(1).jpeg" alt="Seva memory 7" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-4deg;--d:0.7s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.00%20(2).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.00%20(2).jpeg" alt="Seva memory 8" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-5deg;--d:1.0499999999999998s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.00.jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.00.jpeg" alt="Seva memory 9" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:4deg;--d:1.4s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.01%20(1).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.01%20(1).jpeg" alt="Seva memory 10" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-3deg;--d:0s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.01%20(2).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.01%20(2).jpeg" alt="Seva memory 11" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:6deg;--d:0.35s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.01%20(3).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.01%20(3).jpeg" alt="Seva memory 12" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-6deg;--d:0.7s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.01.jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.01.jpeg" alt="Seva memory 13" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:3deg;--d:1.0499999999999998s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.02%20(1).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.02%20(1).jpeg" alt="Seva memory 14" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-4deg;--d:0s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.02%20(3).jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.02%20(3).jpeg" alt="Seva memory 16" loading="lazy"><span>✦ a little memory ✦</span></button><button class="photo" style="--r:-5deg;--d:0.35s" data-full="../WhatsApp%20Image%202026-12-30%20at%2004.40.02.jpeg"><img src="../WhatsApp%20Image%202026-12-30%20at%2004.40.02.jpeg" alt="Seva memory 17" loading="lazy"><span>✦ a little memory ✦</span></button></section><article class="letter-card"><h2 id="letterHeading">A letter for my dudu 💗</h2><div id="letterText"></div></article></div><button class="button" id="magic">Make a little wish 🌷</button><button class="button ghost" id="surprise">A tiny surprise ✨</button><div class="output" id="output" aria-live="polite"></div><div class="foot" id="foot">Made with love, just for you · Hello, 2027 ♡</div></main><div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged memory"><button class="close" id="close" aria-label="Close">×</button><img id="large" alt="Enlarged Seva memory"></div>
 <script>
