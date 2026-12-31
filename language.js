@@ -83,5 +83,5 @@ function applyPageRu(){
 }
 
 const lang=localStorage.getItem("newyear2027-language")||"en";apply(lang);if(lang==='ru')applyPageRu();
-window.addEventListener("DOMContentLoaded",()=>apply(localStorage.getItem("newyear2027-language")||"en"));
+window.addEventListener("DOMContentLoaded",()=>{const selected=localStorage.getItem("newyear2027-language")||"en";apply(selected);if(selected==="ru")applyPageRu();});
 })();
