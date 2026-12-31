@@ -33,8 +33,15 @@ footer{text-align:center;padding:2.5rem 1rem 3rem;color:#c8bcd0;font-size:.8rem}
 
 
 </style><!-- refreshed New Year site build: index.html -->
-</head>
-<body><canvas id="stars"></canvas><div class="moon"></div><div class="glow one"></div><div class="glow two"></div>
+<style>
+#languageGate{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 25% 15%,#60405d 0%,transparent 45%),radial-gradient(ellipse at 80% 85%,#34305e 0%,transparent 48%),#130f24;color:#fff8ed;text-align:center}
+#languageGate .language-card{width:min(520px,100%);padding:clamp(30px,7vw,55px) 24px;border:1px solid #e9c58a88;border-radius:28px;background:#ffffff0d;box-shadow:0 25px 90px #0008;backdrop-filter:blur(16px)}
+#languageGate .language-flower{font-size:42px}#languageGate h2{font:italic 500 clamp(34px,8vw,54px)/1.15 Georgia,serif;color:#f5b6ce;margin:16px 0}
+#languageGate p{color:#e2d9e8;line-height:1.7;margin:0 0 24px}
+#languageGate button{border:0;border-radius:999px;padding:15px 25px;margin:6px;background:linear-gradient(120deg,#f5b6ce,#f5d79b);color:#39263e;font:700 16px 'Quicksand',sans-serif;cursor:pointer;min-width:140px;box-shadow:0 8px 24px #0003}
+#languageGate button:hover{transform:translateY(-2px)}
+</style></head>
+<body><div id="languageGate" role="dialog" aria-modal="true" aria-labelledby="languageTitle"><div class="language-card"><div class="language-flower">🌷✨</div><h2 id="languageTitle">Choose your language</h2><p>How would you like to read our little New Year fairytale?</p><button type="button" data-language="en">English 💗</button><button type="button" data-language="ru">Русский 🩷</button></div></div><canvas id="stars"></canvas><div class="moon"></div><div class="glow one"></div><div class="glow two"></div>
 <main>
 <header class="hero"><div class="hero-inner">
 <div class="eyebrow">A little midnight fairytale · for my favourite people</div>
@@ -60,4 +67,6 @@ function confetti(){const colors=['#f5d79b','#f5b6ce','#b9d8c1','#c9b9e8','#fff5
 let newYearShown=false;function showNewYear(){if(newYearShown)return;newYearShown=true;document.getElementById('newyearOverlay').classList.add('show');confetti();burst(innerWidth*.5,innerHeight*.3);setTimeout(()=>burst(innerWidth*.22,innerHeight*.35),350);setTimeout(()=>burst(innerWidth*.78,innerHeight*.32),700);setTimeout(()=>burst(innerWidth*.5,innerHeight*.65),1050)}function updateCountdown(){const target=new Date(2027,0,1,0,0,0,0),left=target-new Date(),box=document.getElementById('countdown');if(left<=0){box.innerHTML='<div class="timebox hours" style="flex:1 1 100%;padding:1.5rem"><strong style="font-size:clamp(2.8rem,8vw,5rem)">2027 is here! ✨</strong><span>Our new chapter begins</span></div>';showNewYear();return}const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
 const letterInvite=document.getElementById('letterInvite');setTimeout(()=>letterInvite.classList.add('show'),3500);document.getElementById('letterLater').addEventListener('click',()=>letterInvite.classList.remove('show'));document.getElementById('newyearClose').addEventListener('click',()=>document.getElementById('newyearOverlay').classList.remove('show'));updateCountdown();setInterval(updateCountdown,250);document.getElementById('celebrate').addEventListener('click',()=>{burst();setTimeout(()=>burst(innerWidth*.25,innerHeight*.35),250);setTimeout(()=>burst(innerWidth*.75,innerHeight*.3),500);confetti()});
 document.getElementById('wishButton').addEventListener('click',()=>{const v=document.getElementById('wish').value.trim(),out=document.getElementById('wishOutput');if(!v){out.textContent='A wish needs a few words, little dreamer 💫';return}out.textContent='Wish received: “'+v+'” — may it find its way to you. ✨';burst(innerWidth/2,innerHeight*.72)});setTimeout(()=>burst(innerWidth/2,innerHeight*.25),900);
-</script></body></html>
+</script><script>
+(function(){const gate=document.getElementById('languageGate');const saved=localStorage.getItem('newyear2027-language');if(saved){gate.remove();}else{document.body.style.overflow='hidden';gate.querySelectorAll('button[data-language]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('newyear2027-language',b.dataset.language);gate.remove();document.body.style.overflow='';if(b.dataset.language==='ru'){const s=document.createElement('script');s.src='language.js';document.body.appendChild(s)}else{const s=document.createElement('script');s.src='language.js';document.body.appendChild(s)}}));}})();
+</script><script src="language.js"></script></body></html>
